@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Local DB
+.env
+.env.*
+backend/.env
+frontend/.env
+!.env.example
+!frontend/.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded temporary media
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

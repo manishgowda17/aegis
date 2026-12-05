@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aegis-navy: #0B192C;
+  --aegis-white: #FFFFFF;
+  --aegis-alabaster: #F8FAFC;
+  --aegis-royal: #1D4ED8;
+  --aegis-charcoal: #1E293B;
+  --aegis-mist: #E2E8F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--aegis-white);
+    color: var(--aegis-charcoal);
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Manrope', 'DM Sans', system-ui, -apple-system, sans-serif;
+    color: var(--aegis-navy);
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    line-height: 1.08;
+  }
+
+  h2, h3 {
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  .font-mono, code, pre {
+    font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural grid for Deep Navy hero & telemetry bands */
+.aegis-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Typography Hierarchy Utilities */
+.aegis-eyebrow {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--aegis-royal);
+}
+
+.aegis-page-title {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--aegis-navy);
+  font-size: 1.875rem; /* 30px mobile */
+}
+
+@media (min-width: 768px) {
+  .aegis-page-title {
+    font-size: 2.5rem; /* 40px desktop */
+  }
+}
+
+.aegis-section-title {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--aegis-navy);
+  font-size: 1.5rem; /* 24px mobile */
+}
+
+@media (min-width: 768px) {
+  .aegis-section-title {
+    font-size: 2rem; /* 32px desktop */
+  }
+}
+
+/* Luxury Minimal Surface Cards */
+.aegis-card {
+  background-color: var(--aegis-white);
+  border: 1px solid var(--aegis-mist);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(11, 25, 44, 0.04), 0 8px 24px -16px rgba(11, 25, 44, 0.08);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.aegis-card-interactive {
+  background-color: var(--aegis-white);
+  border: 1px solid var(--aegis-mist);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(11, 25, 44, 0.04), 0 8px 24px -16px rgba(11, 25, 44, 0.08);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.aegis-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 4px 12px rgba(11, 25, 44, 0.05), 0 14px 32px -14px rgba(29, 78, 216, 0.14);
+}
+
+/* Standardized Inputs */
+.aegis-input {
+  @apply w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2.5 text-[15px] text-[#0B192C] placeholder:text-slate-400 transition-colors duration-200 focus:border-[#1D4ED8] focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/10;
+}
+
+/* Standardized Buttons */
+.aegis-btn-primary {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#0B192C] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/40 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 0 1px 2px rgba(11, 25, 44, 0.12);
+}
+
+.aegis-btn-secondary {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#0B192C] transition-all duration-200 hover:bg-[#F8FAFC] hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.aegis-btn-navy {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B192C] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#0B192C]/40 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
