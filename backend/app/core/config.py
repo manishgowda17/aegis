@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     challenge_ttl_seconds: int = 300
     max_upload_mb: int = 25
     processing_timeout_seconds: int = 15
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "http://localhost:5173,"http://localhost:5173,https://aegis-17.netlify.app"
     allowed_origins: str = ""
     frontend_base_url: str = ""
     force_demo_mode: bool = False
