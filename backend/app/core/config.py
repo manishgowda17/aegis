@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     challenge_ttl_seconds: int = 300
     max_upload_mb: int = 25
     processing_timeout_seconds: int = 15
-    cors_origins: str = "http://localhost:5173,"http://localhost:5173,https://aegis-17.netlify.app"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://aegis-17.netlify.app"
     allowed_origins: str = ""
     frontend_base_url: str = ""
     force_demo_mode: bool = False
@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> List[str]:
         combined = ",".join(part for part in [self.cors_origins, self.allowed_origins] if part and part.strip())
         origins = [origin.strip().rstrip("/") for origin in combined.split(",") if origin.strip()]
+        for required_origin in ("https://aegis-17.netlify.app", "http://localhost:5173"):
+            if required_origin not in origins:
+                origins.append(required_origin)
         return list(dict.fromkeys(origins))
 
     @property

@@ -1,4 +1,15 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+const PRODUCTION_API_URL = 'https://aegis-backend-production-065a0dff.up.railway.app/api';
+
+function resolveApiBase() {
+  const envUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (envUrl) {
+    if (envUrl === '/api') return '/api';
+    return envUrl.endsWith('/api') ? envUrl : `${envUrl}/api`;
+  }
+  return import.meta.env.PROD ? PRODUCTION_API_URL : '/api';
+}
+
+const API_BASE = resolveApiBase();
 
 async function parseResponse(response) {
   const text = await response.text();
